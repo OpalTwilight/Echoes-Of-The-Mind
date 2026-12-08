@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ym3hf61woyft"]
+
+[ext_resource type="Script" uid="uid://6oca0kohi14l" path="res://Scripts/game.gd" id="1_wowpa"]
+[ext_resource type="PackedScene" uid="uid://ckls8yo0np4h3" path="res://Scenes/hud.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bk4b65lm8vdfx" path="res://Scenes/settings.tscn" id="3_3dryh"]
+[ext_resource type="PackedScene" uid="uid://cjgorcg8pud61" path="res://Scenes/splash.tscn" id="4_3dryh"]
+
+[node name="Game" type="Node2D" unique_id=718702852]
+script = ExtResource("1_wowpa")
+
+[node name="HUD" parent="." unique_id=1923837582 instance=ExtResource("2_wrm1d")]
+
+[node name="Settings" parent="." unique_id=1686337 instance=ExtResource("3_3dryh")]
+
+[node name="Splash" parent="." unique_id=228869161 instance=ExtResource("4_3dryh")]
+
+[connection signal="splash_screen_timeover" from="Splash" to="." method="_on_splash_splash_screen_timeover"]

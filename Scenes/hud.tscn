@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ckls8yo0np4h3"]
+
+[ext_resource type="Script" uid="uid://nqnl40ifs4dh" path="res://Scripts/hud.gd" id="1_e0onf"]
+
+[node name="HUD" type="Control" unique_id=1923837582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e0onf")
+
+[node name="Health" type="Label" parent="." unique_id=771804027]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Health"
+
+[node name="Coins" type="Label" parent="." unique_id=1831065718]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 43.0
+offset_bottom = 54.0
+text = "Coins"
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=739485927]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

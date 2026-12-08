@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cjgorcg8pud61"]
+
+[ext_resource type="Texture2D" uid="uid://cy7h3qh42tjtv" path="res://group-icon.png" id="1_i8nxx"]
+[ext_resource type="Script" uid="uid://ccxmd6bfbw2ws" path="res://Scripts/splash.gd" id="1_t3al1"]
+
+[node name="Splash" type="Control" unique_id=228869161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t3al1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=987156791]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=47768645]
+position = Vector2(576.00006, 320.00003)
+scale = Vector2(0.27525118, 0.27525118)
+texture = ExtResource("1_i8nxx")
+
+[node name="SplashCountdown" type="Timer" parent="." unique_id=1596916402]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="SplashCountdown" to="." method="_on_splash_countdown_timeout"]

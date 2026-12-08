@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ym3hf61woyft"]
+
+[ext_resource type="Script" uid="uid://6oca0kohi14l" path="res://Scripts/game.gd" id="1_wowpa"]
+[ext_resource type="PackedScene" uid="uid://ckls8yo0np4h3" path="res://Scenes/hud.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bk4b65lm8vdfx" path="res://Scenes/settings.tscn" id="3_3dryh"]
+[ext_resource type="PackedScene" uid="uid://cjgorcg8pud61" path="res://Scenes/splash.tscn" id="4_3dryh"]
+[ext_resource type="Texture2D" uid="uid://b3a6n0yh46e3b" path="res://icon.svg" id="5_wowpa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ahpy"]
+size = Vector2(158.69273, 146)
+
+[node name="Game" type="Node2D" unique_id=718702852]
+script = ExtResource("1_wowpa")
+
+[node name="HUD" parent="." unique_id=1923837582 instance=ExtResource("2_wrm1d")]
+
+[node name="Settings" parent="." unique_id=1686337 instance=ExtResource("3_3dryh")]
+
+[node name="Splash" parent="." unique_id=228869161 instance=ExtResource("4_3dryh")]
+visible = false
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1600555288]
+position = Vector2(365.5, 523)
+scale = Vector2(4.3984375, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=596843956]
+texture = ExtResource("5_wowpa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=85242135]
+position = Vector2(-0.5683899, 2)
+shape = SubResource("RectangleShape2D_4ahpy")
+
+[connection signal="splash_screen_timeover" from="Splash" to="." method="_on_splash_screen_timeover"]
